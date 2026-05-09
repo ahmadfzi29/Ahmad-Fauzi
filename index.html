@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Mahasiswa Baru - Universitas Pamulang</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📋 PENDAFTARAN MAHASISWA BARU</h1>
+            <p>Universitas Pamulang - Fakultas Ilmu Komputer</p>
+            <p class="tahun-akademik">Tahun Akademik 2025/2026 - Semester Genap</p>
+        </div>
+
+        <!-- Form Pendaftaran -->
+        <div class="card">
+            <div class="card-header">
+                <h2>📝 INPUT PENDAFTARAN</h2>
+            </div>
+            <div class="card-body">
+                <form id="formPendaftaran">
+                    <!-- Jumlah Input Data -->
+                    <div class="info-data">
+                        <div class="info-box">
+                            <span class="info-label">📊 JUMLAH INPUT DATA:</span>
+                            <span class="info-value" id="jumlahData">0</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>🔑 KODE PENDAFTARAN</label>
+                            <input type="text" id="kode" placeholder="AUTO GENERATE" readonly>
+                            <small class="info-text">*Kode akan dibuat otomatis</small>
+                        </div>
+                        <div class="form-group">
+                            <label>👤 NAMA PENDAFTAR</label>
+                            <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>⚥ JENIS KELAMIN</label>
+                            <select id="jk">
+                                <option value="">Pilih Jenis Kelamin</option>
+                                <option value="L">Laki-laki</option>
+                                <option value="P">Perempuan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>📅 TTL (TEMPAT, TANGGAL LAHIR)</label>
+                            <input type="text" id="ttl" placeholder="Contoh: Jakarta, 15 Januari 2000">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>🏫 ASAL SEKOLAH</label>
+                            <input type="text" id="asal_sekolah" placeholder="Nama SMA/SMK/MA">
+                        </div>
+                        <div class="form-group">
+                            <label>💼 PEKERJAAN ORTU</label>
+                            <input type="text" id="pekerjaan_ortu" placeholder="Pekerjaan orang tua">
+                        </div>
+                    </div>
+
+                    <!-- Nilai Tes -->
+                    <div class="nilai-title">
+                        <h3>📊 NILAI TES</h3>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>🧮 MATEMATIKA</label>
+                            <input type="number" id="mat" placeholder="0-100" min="0" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label>🇮🇩 BAHASA INDONESIA</label>
+                            <input type="number" id="bindo" placeholder="0-100" min="0" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label>📚 PENGETAHUAN UMUM</label>
+                            <input type="number" id="umum" placeholder="0-100" min="0" max="100" required>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Simpan dan Reset -->
+                    <div class="form-actions">
+                        <button type="button" onclick="tambahPendaftar()" class="btn btn-primary">
+                            💾 SIMPAN
+                        </button>
+                        <button type="button" onclick="resetForm()" class="btn btn-secondary">
+                            🔄 RESET
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tabel Data -->
+        <div class="card">
+            <div class="card-header">
+                <h2>📊 DATA PENDAFTAR</h2>
+            </div>
+            <div class="card-body table-responsive">
+                <table id="tabelData">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kode Pendaftar</th>
+                            <th>Nama Pendaftar</th>
+                            <th>JK</th>
+                            <th>TTL</th>
+                            <th>Asal Sekolah</th>
+                            <th>Pek. Ortu</th>
+                            <th>MAT</th>
+                            <th>B.INDO</th>
+                            <th>UMUM</th>
+                            <th>Nilai Rata-rata</th>
+                            <th>KETERANGAN</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="12" style="text-align: center;">📭 Belum ada data pendaftar</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer Statistik -->
+        <div class="footer-stats" id="footerStats"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
